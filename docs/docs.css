@@ -1,0 +1,69 @@
+/* docs-only layout. everything visual comes from dist/g8row.css; this only arranges the reference page. */
+.d-demo{display:grid;gap:var(--g-sp-4);padding:var(--g-sp-8) 0;border-top:1px solid var(--g-line)}
+.d-demo:first-of-type{border-top:0;padding-top:0}
+.d-demo>header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:baseline}
+.d-demo>header h3{font-size:var(--g-fs-xl);letter-spacing:-.02em}
+.d-demo>header .g-sub{justify-self:end}
+.d-demo>header p{grid-column:1/-1;color:var(--g-soft);font-size:var(--g-fs-sm)}
+.d-stage{position:relative;overflow:clip;overflow-clip-margin:6px;padding:clamp(20px,3vw,36px);border:1px solid var(--g-line);border-radius:var(--g-r-xl);
+  background:var(--g-ground) radial-gradient(circle at 1px 1px,var(--g-dot) 1px,transparent 1.4px) 0 0/14px 14px}
+.d-stage.-bg{background:var(--g-bg)}
+.d-stage.-flush{padding:0;overflow:hidden}
+.d-code summary{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:var(--g-fs-xs)/1 var(--g-mono);color:var(--g-mute);list-style:none;padding:6px 0}
+.d-code summary::-webkit-details-marker{display:none}
+.d-code summary::before{content:"+";display:inline-grid;place-items:center;width:16px;height:16px;border-radius:4px;box-shadow:inset 0 0 0 1px var(--g-line-2)}
+.d-code[open] summary::before{content:"−"}
+.d-code summary:hover{color:var(--g-fg)}
+.d-code .g-console{margin-top:8px;max-height:420px;color:var(--g-soft)}
+.d-code .t{color:var(--g-accent)}.d-code .a{color:var(--g-mute)}.d-code .s{color:var(--g-ok)}
+.d-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:4px 32px;margin:0;padding:0;list-style:none;font-size:var(--g-fs-sm);color:var(--g-soft)}
+.d-notes li{padding:8px 0;border-top:1px dashed var(--g-line-2)}
+.d-notes b{font:var(--g-fs-xs)/1.4 var(--g-mono);color:var(--g-fg);display:block;font-weight:400}
+
+/* tokens */
+.d-swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:1px;background:var(--g-line);border:1px solid var(--g-line)}
+.d-sw{display:grid;grid-template-rows:72px auto;background:var(--g-bg);min-width:0}
+.d-sw>i{display:block;background:var(--c);box-shadow:inset 0 -1px 0 var(--g-line)}
+.d-sw>div{padding:10px 12px;display:grid;gap:2px;font:var(--g-fs-xs)/1.4 var(--g-mono)}
+.d-sw b{font-weight:400;color:var(--g-fg)}
+.d-sw span{color:var(--g-mute)}
+.d-sw em{color:var(--g-soft);font-family:var(--g-sans);font-size:13px;margin-top:4px}
+.d-accents{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.d-acc{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:10px;padding:14px;border-radius:var(--g-r-xl);background:var(--g-accent-tint);box-shadow:inset 0 0 0 1px var(--g-line);transition:box-shadow var(--g-dur-base)}
+.d-acc:hover{box-shadow:inset 0 0 0 1px var(--g-accent-line)}
+.d-acc[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--g-accent)}
+.d-acc:focus-visible{outline:2px solid var(--g-accent);outline-offset:3px}
+.d-acc .row{display:flex;gap:6px}
+.d-acc .row i{flex:1;height:30px;border-radius:8px}
+.d-acc b{font:var(--g-fs-code)/1 var(--g-mono);font-weight:400;color:var(--g-accent)}
+.d-acc span{font:var(--g-fs-xs)/1.3 var(--g-mono);color:var(--g-mute)}
+.d-ramp{display:grid;border-top:1px solid var(--g-line)}
+.d-ramp>div{display:grid;grid-template-columns:120px minmax(0,1fr) 220px;gap:24px;align-items:baseline;padding:18px 0;border-bottom:1px solid var(--g-line)}
+.d-ramp code{background:none;padding:0;color:var(--g-mute)}
+.d-ramp .spec{font:var(--g-fs-xs)/1.5 var(--g-mono);color:var(--g-mute);text-align:right}
+.d-ramp .sample{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding-bottom:.18em}
+@media (max-width:760px){.d-ramp>div{grid-template-columns:minmax(0,1fr)}.d-ramp .spec{text-align:left}}
+.d-scale{display:grid;gap:6px}
+.d-scale>div{display:grid;grid-template-columns:72px 56px minmax(0,1fr);gap:16px;align-items:center;font:var(--g-fs-xs)/1 var(--g-mono);color:var(--g-mute)}
+.d-scale i{display:block;height:12px;background:var(--g-accent);border-radius:2px}
+.d-radii{display:flex;flex-wrap:wrap;gap:16px}
+.d-radii>div{display:grid;gap:8px;justify-items:center;font:var(--g-fs-xs)/1.2 var(--g-mono);color:var(--g-mute)}
+.d-radii i{width:72px;height:72px;background:var(--g-container-hi);box-shadow:inset 0 0 0 1px var(--g-line-2)}
+.d-elev{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px}
+.d-elev>div{height:120px;border-radius:var(--g-r-xl);background:var(--g-container);display:grid;place-items:end start;padding:14px;font:var(--g-fs-xs)/1.4 var(--g-mono);color:var(--g-mute)}
+.d-motion{display:grid;gap:10px}
+.d-motion>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:16px;align-items:center;font:var(--g-fs-xs)/1.3 var(--g-mono);color:var(--g-mute)}
+.d-motion .track{position:relative;height:28px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--g-line)}
+.d-motion .track i{position:absolute;top:4px;left:4px;width:20px;height:20px;border-radius:50%;background:var(--g-accent);transition:transform var(--d) var(--e)}
+.d-motion:hover .track i,.d-motion:focus-within .track i{transform:translateX(calc(min(60vw,520px) - 28px))}
+.d-icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:1px;background:var(--g-line);border:1px solid var(--g-line)}
+.d-icons>div{display:grid;justify-items:center;gap:10px;padding:18px 8px 12px;background:var(--g-bg);font:11px/1.2 var(--g-mono);color:var(--g-mute)}
+.d-icons svg{width:24px;height:24px;color:var(--g-fg)}
+
+/* floating theme + accent toolbar: tappable, so it's a pill */
+@media (max-width:640px){.d-demo>header{grid-template-columns:minmax(0,1fr)}.d-demo>header .g-sub{justify-self:start;white-space:normal}}
+.d-tools{width:max-content;max-width:calc(100vw - 24px);position:fixed;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:var(--g-z-overlay);
+  display:flex;align-items:center;gap:10px;padding:6px 8px 6px 6px;border-radius:var(--g-r-pill);background:var(--g-container-hi);box-shadow:var(--g-lift),0 12px 32px -12px rgba(0,0,0,.5)}
+.d-tools .g-swatches{--s:22px;gap:6px}
+.d-tools .g-swatch input:checked{box-shadow:0 0 0 2px var(--g-container-hi),0 0 0 3.5px var(--g-hi)}
+.d-toc{display:flex;flex-wrap:wrap;gap:6px}

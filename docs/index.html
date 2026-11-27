@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>g8row system</title>
+<meta name="description" content="the g8row design system: tokens, components, decor and patterns for personal projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Crect x='9' y='9' width='14' height='14' rx='4' fill='%23a8c7fa'/%3E%3C/svg%3E">
+<script>try{var t=localStorage.getItem("g8row-theme"),a=localStorage.getItem("g8row-accent");if(t)document.documentElement.dataset.theme=t;if(a)document.documentElement.dataset.accent=a}catch(e){}</script>
+<link rel="stylesheet" href="../dist/g8row.css">
+<link rel="stylesheet" href="docs.css">
+<script src="../dist/icons.js" defer></script>
+<script src="docs.js" defer></script>
+<script src="../dist/g8row.js" defer></script>
+</head>
+<body class="g-canvas">
+<a class="g-skip" href="#main">skip to content</a>
+<div class="g-page">
+
+<nav class="g-nav -sticky" style="--n:5" aria-label="sections">
+  <a href="#foundations">foundations</a><a href="#components">components</a><a href="#decor">decor</a><a href="#patterns">patterns</a><a href="#usage">usage</a>
+</nav>
+
+<main id="main">
+
+<!-- ============================================================ hero -->
+<header class="g-hero">
+  <div class="g-hero-top"><span>design system · v1.0.0</span><span>for g8row's personal projects</span></div>
+  <div class="g-hero-field g-fade"><div class="g-ridges" data-g-ridges></div></div>
+  <div class="g-hero-name">
+    <h1 class="g-name"><span>g8row</span><span class="-handle">system</span></h1>
+    <p class="g-hero-tag">greys, one accent, <em>rules you read and pills you press.</em></p>
+  </div>
+</header>
+
+<div class="g-cells -open g-facts" style="--cols:4">
+  <div><b>2 themes</b><span>dark first. light and auto follow.</span></div>
+  <div><b>7 accents</b><span>blue by default, one per project.</span></div>
+  <div><b>112 checks</b><span>every text pair meets wcag aa, every control border 3:1.</span></div>
+  <div><b>0 dependencies</b><span>css + optional js. the page works with neither script.</span></div>
+</div>
+
+<!-- ============================================================ principles -->
+<section class="g-sec g-mark" id="principles">
+  <div class="g-head">
+    <div class="g-deco"><div class="g-glyph -r" data-g-glyph="clover"></div></div>
+    <div>
+      <span class="g-eyebrow">00 · principles</span>
+      <h2>what the system believes</h2>
+      <p>six rules that settle arguments before they start. when a new component doesn't fit, it's usually breaking one of these.</p>
+    </div>
+  </div>
+  <div class="g-cells" style="--cols:3;--cols-lg:3">
+    <div class="g-stack" style="--g-gap:10px"><span class="g-eyebrow">01</span><h4>greys plus one accent</h4><p class="g-soft g-small">near-black greys carry everything. the accent marks what's live, chosen, or happening now, and nothing else.</p></div>
+    <div class="g-stack" style="--g-gap:10px"><span class="g-eyebrow">02</span><h4>press round, read framed</h4><p class="g-soft g-small">anything you can tap is a pill, a circle or a rounded tile. anything you only read sits in a 1px terminal frame.</p></div>
+    <div class="g-stack" style="--g-gap:10px"><span class="g-eyebrow">03</span><h4>structure is drawn</h4><p class="g-soft g-small">1px rules, dashed rails, square marks where lines meet, a dotted ground. the layout shows its grid instead of hiding it.</p></div>
+    <div class="g-stack" style="--g-gap:10px"><span class="g-eyebrow">04</span><h4>mono for machines</h4><p class="g-soft g-small">labels, numbers, paths and metadata in geist mono; prose and titles in geist. no bold: hierarchy is size and colour.</p></div>
+    <div class="g-stack" style="--g-gap:10px"><span class="g-eyebrow">05</span><h4>lowercase voice</h4><p class="g-soft g-small">titles, buttons and copy are lowercase and plain. the uppercase mono eyebrow is the only place anything shouts.</p></div>
+    <div class="g-stack" style="--g-gap:10px"><span class="g-eyebrow">06</span><h4>light, not effects</h4><p class="g-soft g-small">glows, sheens and a pointer light; no blur, no webgl. motion is transform and opacity, 15 fps, paused off-screen, still on request.</p></div>
+  </div>
+</section>
+
+<!-- ============================================================ foundations -->
+<section class="g-sec g-mark" id="foundations">
+  <div class="g-head -flip">
+    <div class="g-deco"><div class="g-glyph -l" data-g-glyph="cookie" data-rows="30"></div></div>
+    <div>
+      <span class="g-eyebrow">01 · foundations</span>
+      <h2>tokens</h2>
+      <p>every value lives in <code>tokens/tokens.json</code>. the build writes css custom properties (<code>--g-*</code>), a pocketjs module and a contrast report from it.</p>
+    </div>
+  </div>
+
+  <article class="d-demo" id="colour">
+    <header><h3>greys</h3><span class="g-sub">--g-ground … --g-hi</span>
+      <p>surfaces step up from the ground; lines step up in contrast; text has four voices. values below are live, so switch the theme to compare.</p></header>
+    <div class="d-swatches">
+      <div class="d-sw" style="--c:var(--g-ground)"><i></i><div><b>ground</b><span data-token="--g-ground"></span><em>the canvas behind the page</em></div></div>
+      <div class="d-sw" style="--c:var(--g-bg)"><i></i><div><b>bg</b><span data-token="--g-bg"></span><em>page, frames, cells</em></div></div>
+      <div class="d-sw" style="--c:var(--g-container)"><i></i><div><b>container</b><span data-token="--g-container"></span><em>cards, sheets, list rows</em></div></div>
+      <div class="d-sw" style="--c:var(--g-container-hi)"><i></i><div><b>container-hi</b><span data-token="--g-container-hi"></span><em>chips, inputs, tiles</em></div></div>
+      <div class="d-sw" style="--c:var(--g-line)"><i></i><div><b>line</b><span data-token="--g-line"></span><em>rules, cell gaps</em></div></div>
+      <div class="d-sw" style="--c:var(--g-line-2)"><i></i><div><b>line-2</b><span data-token="--g-line-2"></span><em>frames, outlines, marks, rails</em></div></div>
+      <div class="d-sw" style="--c:var(--g-line-3)"><i></i><div><b>line-3</b><span data-token="--g-line-3"></span><em>control borders (≥ 3:1)</em></div></div>
+      <div class="d-sw" style="--c:var(--g-mute)"><i></i><div><b>mute</b><span data-token="--g-mute"></span><em>meta, labels, eyebrows</em></div></div>
+      <div class="d-sw" style="--c:var(--g-soft)"><i></i><div><b>soft</b><span data-token="--g-soft"></span><em>secondary body</em></div></div>
+      <div class="d-sw" style="--c:var(--g-fg)"><i></i><div><b>fg</b><span data-token="--g-fg"></span><em>body text</em></div></div>
+      <div class="d-sw" style="--c:var(--g-hi)"><i></i><div><b>hi</b><span data-token="--g-hi"></span><em>display type, hover</em></div></div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="accents">
+    <header><h3>accents</h3><span class="g-sub">data-accent="…"</span>
+      <p>one per project, set on <code>&lt;html&gt;</code> or scoped to any element. each brings accent, on-accent, dim, tint, line, glow and hover, toned for the current theme. click one to try it.</p></header>
+    <div class="d-accents">
+      <button class="d-acc" data-accent="blue" data-g-accent-set="blue"><div class="row"><i style="background:var(--g-accent)"></i><i style="background:var(--g-on-accent)"></i><i style="background:var(--g-accent-dim)"></i></div><b>blue</b><span>centuryplay. default.</span></button>
+      <button class="d-acc" data-accent="violet" data-g-accent-set="violet"><div class="row"><i style="background:var(--g-accent)"></i><i style="background:var(--g-on-accent)"></i><i style="background:var(--g-accent-dim)"></i></div><b>violet</b><span>quiet, nocturnal</span></button>
+      <button class="d-acc" data-accent="emerald" data-g-accent-set="emerald"><div class="row"><i style="background:var(--g-accent)"></i><i style="background:var(--g-on-accent)"></i><i style="background:var(--g-accent-dim)"></i></div><b>emerald</b><span>also ok / live</span></button>
+      <button class="d-acc" data-accent="amber" data-g-accent-set="amber"><div class="row"><i style="background:var(--g-accent)"></i><i style="background:var(--g-on-accent)"></i><i style="background:var(--g-accent-dim)"></i></div><b>amber</b><span>also warn / waiting</span></button>
+      <button class="d-acc" data-accent="rose" data-g-accent-set="rose"><div class="row"><i style="background:var(--g-accent)"></i><i style="background:var(--g-on-accent)"></i><i style="background:var(--g-accent-dim)"></i></div><b>rose</b><span>also bad / destructive</span></button>
+      <button class="d-acc" data-accent="latte" data-g-accent-set="latte"><div class="row"><i style="background:var(--g-accent)"></i><i style="background:var(--g-on-accent)"></i><i style="background:var(--g-accent-dim)"></i></div><b>latte</b><span>warm, paper</span></button>
+      <button class="d-acc" data-accent="zinc" data-g-accent-set="zinc"><div class="row"><i style="background:var(--g-accent)"></i><i style="background:var(--g-on-accent)"></i><i style="background:var(--g-accent-dim)"></i></div><b>zinc</b><span>no colour at all</span></button>
+    </div>
+    <ul class="d-notes">
+      <li><b>status: ok · warn · bad</b>always emerald, amber, rose regardless of the accent, so a warning never looks like a selection. <span class="g-ok">ok</span> · <span class="g-warn">warn</span> · <span class="g-bad">bad</span> · <span style="color:var(--g-rec)">rec</span></li>
+      <li><b>one accent per screen</b>scope a second accent to one element (a tile, a sheet) only when it carries meaning: live mic, destructive confirm.</li>
+      <li><b>--g-c-{name}</b>the whole palette, toned for the theme, for charts and tags: <span style="color:var(--g-c-violet)">violet</span> <span style="color:var(--g-c-latte)">latte</span> <span style="color:var(--g-c-amber)">amber</span>.</li>
+    </ul>
+  </article>
+
+  <article class="d-demo" id="type">
+    <header><h3>type</h3><span class="g-sub">geist · geist mono</span>
+      <p>big, tight and lowercase for display; uppercase mono for eyebrows; lowercase mono for metadata. weights 300 to 500 only.</p></header>
+    <div class="d-ramp">
+      <div><code>.g-display</code><span class="sample g-display" style="font-size:clamp(48px,8vw,112px)">g8row</span><span class="spec">fs-display · 500 · lh .8 · -.065em</span></div>
+      <div><code>h1</code><span class="sample g-h1">a desk display</span><span class="spec">fs-4xl · 44–96 · -.045em</span></div>
+      <div><code>h2</code><span class="sample g-h2">section heading</span><span class="spec">fs-3xl · 32–60 · -.04em</span></div>
+      <div><code>h3</code><span class="sample g-h3">card title</span><span class="spec">fs-2xl · 24–32 · -.03em</span></div>
+      <div><code>h4</code><span class="sample g-h4">small heading</span><span class="spec">fs-xl · 22 · -.02em</span></div>
+      <div><code>.g-lead</code><span class="sample g-lead">lead paragraph, a step up from body.</span><span class="spec">fs-lg · 18 · soft</span></div>
+      <div><code>body</code><span class="sample">body copy sets at sixteen with generous leading.</span><span class="spec">fs-md · 16 · lh 1.6</span></div>
+      <div><code>.g-sub</code><span class="sample g-sub">opus-5-5 · ~/src/pocketdeck</span><span class="spec">mono · 12.5 · mute</span></div>
+      <div><code>.g-eyebrow</code><span class="sample g-eyebrow">now playing</span><span class="spec">mono · 12 · +.08em · upper</span></div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="space">
+    <header><h3>space, radius, elevation</h3><span class="g-sub">--g-sp-* · --g-r-* · --g-lift</span>
+      <p>a 4px scale with tailwind-style names. fluid tokens (<code>pad</code>, <code>section</code>, <code>gutter</code>) handle page rhythm. radius grows with the object: marks are 2px, cards 28px, anything pressable is a pill.</p></header>
+    <div class="g-grid" style="--g-min:320px;--g-gap:40px">
+      <div class="d-scale">
+        <div><span>sp-1</span><span>4</span><i style="width:4px"></i></div><div><span>sp-2</span><span>8</span><i style="width:8px"></i></div>
+        <div><span>sp-3</span><span>12</span><i style="width:12px"></i></div><div><span>sp-4</span><span>16</span><i style="width:16px"></i></div>
+        <div><span>sp-5</span><span>20</span><i style="width:20px"></i></div><div><span>sp-6</span><span>24</span><i style="width:24px"></i></div>
+        <div><span>sp-8</span><span>32</span><i style="width:32px"></i></div><div><span>sp-10</span><span>40</span><i style="width:40px"></i></div>
+        <div><span>sp-12</span><span>48</span><i style="width:48px"></i></div><div><span>sp-16</span><span>64</span><i style="width:64px"></i></div>
+        <div><span>sp-20</span><span>80</span><i style="width:80px"></i></div><div><span>sp-24</span><span>96</span><i style="width:96px"></i></div>
+        <div><span>pad</span><span>16–56</span><i style="width:var(--g-sp-pad)"></i></div><div><span>section</span><span>40–72</span><i style="width:var(--g-sp-section)"></i></div>
+      </div>
+      <div class="d-radii">
+        <div><i style="border-radius:var(--g-r-mark)"></i>mark 2</div><div><i style="border-radius:var(--g-r-sm)"></i>sm 6</div>
+        <div><i style="border-radius:var(--g-r-md)"></i>md 10</div><div><i style="border-radius:var(--g-r-lg)"></i>lg 14</div>
+        <div><i style="border-radius:var(--g-r-xl)"></i>xl 18</div><div><i style="border-radius:var(--g-r-2xl)"></i>2xl 24</div>
+        <div><i style="border-radius:var(--g-r-3xl)"></i>3xl 28</div><div><i style="border-radius:var(--g-r-pill)"></i>pill</div>
+      </div>
+    </div>
+    <div class="d-elev">
+      <div style="box-shadow:var(--g-lift)">--g-lift<br>cards</div>
+      <div style="box-shadow:var(--g-inset-hi),0 0 0 1px var(--g-line)">--g-inset-hi<br>app cards</div>
+      <div style="box-shadow:var(--g-drop)">--g-drop<br>sheets, dragging</div>
+      <div style="box-shadow:0 0 32px var(--g-accent-glow);background:var(--g-accent);color:var(--g-on-accent)">--g-accent-glow<br>live things</div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="motion">
+    <header><h3>motion</h3><span class="g-sub">hover to play</span>
+      <p>short and physical. ease for movement, spring for things you touch (switches, swatches, tiles), linear only for loops. decor animates at 15 fps and stops under reduced motion.</p></header>
+    <div class="d-motion" tabindex="0">
+      <div><span>fast 120 · ease</span><div class="track"><i style="--d:var(--g-dur-fast);--e:var(--g-ease)"></i></div></div>
+      <div><span>base 200 · ease</span><div class="track"><i style="--d:var(--g-dur-base);--e:var(--g-ease)"></i></div></div>
+      <div><span>slow 350 · ease-out</span><div class="track"><i style="--d:var(--g-dur-slow);--e:var(--g-ease-out)"></i></div></div>
+      <div><span>slow 350 · spring</span><div class="track"><i style="--d:var(--g-dur-slow);--e:var(--g-spring)"></i></div></div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="icons">
+    <header><h3>icons</h3><span class="g-sub">dist/icons.svg · 24px · 1.75 stroke</span>
+      <p>single colour, round caps, drawn on a 24 grid. filled glyphs only for media controls and brand marks. use them at 14, 16, 18, 20, 24 or 32.</p></header>
+    <div class="d-icons" data-icon-gallery></div>
+  </article>
+</section>
+
+<!-- ============================================================ components -->
+<section class="g-sec g-mark" id="components">
+  <div class="g-head">
+    <div class="g-deco"><div class="g-glyph -r" data-g-glyph="flower"></div></div>
+    <div>
+      <span class="g-eyebrow">02 · components</span>
+      <h2>parts</h2>
+      <p>a class per part (<code>.g-btn</code>), dash modifiers on the same element (<code>.-fill</code>), aria attributes for state. open any demo's markup to copy it.</p>
+    </div>
+  </div>
+
+  <article class="d-demo" id="button">
+    <header><h3>button</h3><span class="g-sub">.g-btn</span>
+      <p>always a pill, 44px tall by default (the touch target). one <code>-fill</code> per view: it's the thing you came to do.</p></header>
+    <div class="d-stage" data-code>
+      <div class="g-row">
+        <button class="g-btn -fill"><svg class="g-icon"><use href="#i-copy"/></svg>copy reply</button>
+        <button class="g-btn -tonal">tonal</button>
+        <button class="g-btn">outline</button>
+        <button class="g-btn -soft">soft</button>
+        <button class="g-btn -ghost">ghost</button>
+        <button class="g-btn -danger"><svg class="g-icon"><use href="#i-power"/></svg>power off</button>
+        <button class="g-btn -danger -fill">reboot</button>
+      </div>
+      <div class="g-row" style="margin-top:16px">
+        <button class="g-btn -sm">small</button>
+        <button class="g-btn -lg -fill">large<svg class="g-icon"><use href="#i-arrow-right"/></svg></button>
+        <button class="g-btn -icon" aria-label="search"><svg class="g-icon"><use href="#i-search"/></svg></button>
+        <button class="g-btn -icon -fill" aria-label="play"><svg class="g-icon"><use href="#i-play"/></svg></button>
+        <button class="g-btn" aria-pressed="true">pressed</button>
+        <button class="g-btn -fill" aria-busy="true">saving</button>
+        <button class="g-btn" disabled>disabled</button>
+      </div>
+    </div>
+    <ul class="d-notes">
+      <li><b>-fill</b>the primary action. text is the verb, lowercase: "reboot", not "Confirm".</li>
+      <li><b>-danger</b>outline until the confirm step; <code>-danger -fill</code> only inside a sheet.</li>
+      <li><b>states</b>hover lifts the border, press scales to .97, <code>aria-pressed</code> tints, <code>aria-busy</code> spins.</li>
+    </ul>
+  </article>
+
+  <article class="d-demo" id="chip">
+    <header><h3>chip, dot</h3><span class="g-sub">.g-chip · .g-dot</span>
+      <p>chips are mono metadata in a pill: tags, counts, states. the large chip is a selectable session or filter. dots are 9px squares, or round when they mean live.</p></header>
+    <div class="d-stage" data-code>
+      <div class="g-row">
+        <span class="g-chip">rust</span>
+        <span class="g-chip -outline">drm/kms</span>
+        <span class="g-chip -accent">60 fps</span>
+        <span class="g-chip -solid">new</span>
+        <span class="g-chip -live">live</span>
+        <span class="g-chip -ok">passing</span>
+        <span class="g-chip -warn">1 wait</span>
+        <span class="g-chip -bad">failed</span>
+      </div>
+      <div class="g-row" style="margin-top:16px">
+        <button class="g-chip -lg" aria-pressed="true"><span class="g-morph -cookie -spin" style="--size:20px"><i></i><i></i><i></i></span>pocketdeck</button>
+        <button class="g-chip -lg"><span class="g-dot -ok"></span>dotfiles</button>
+        <span class="g-row" style="gap:12px;margin-left:12px"><span class="g-dot"></span><span class="g-dot -on"></span><span class="g-dot -ok -round -pulse"></span><span class="g-dot -warn"></span><span class="g-dot -bad"></span><span class="g-dot -rec -round g-blink"></span></span>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="seg">
+    <header><h3>segmented, nav</h3><span class="g-sub">.g-seg · .g-nav</span>
+      <p>the segmented control is native radios, so arrow keys work. the nav strip is a row of cells cut by 1px gaps; the current one gets the accent tick. <code>.is-alert</code> tints a tab that has news.</p></header>
+    <div class="d-stage" data-code>
+      <div class="g-row" style="gap:16px">
+        <div class="g-seg" role="radiogroup" aria-label="range">
+          <label><input type="radio" name="seg1"><span>1m</span></label>
+          <label><input type="radio" name="seg1" checked><span>10m</span></label>
+          <label><input type="radio" name="seg1"><span>1h</span></label>
+        </div>
+        <div class="g-seg -accent" role="radiogroup" aria-label="period">
+          <label><input type="radio" name="seg2" checked><span>today</span></label>
+          <label><input type="radio" name="seg2"><span>7d</span></label>
+        </div>
+      </div>
+      <nav class="g-nav -center" style="--n:6;margin-top:24px;border:1px solid var(--g-line)" aria-label="demo">
+        <a href="#seg">board</a><a href="#seg" aria-current="page">deck</a><a href="#seg" class="is-alert">claude</a><a href="#seg">usage</a><a href="#seg">music</a><a href="#seg">settings</a>
+      </nav>
+    </div>
+  </article>
+
+  <article class="d-demo" id="card">
+    <header><h3>card, frame, cells</h3><span class="g-sub">.g-card · .g-frame · .g-cells</span>
+      <p>three containers, three jobs. a <b>card</b> is a lit object (move the pointer over it). a <b>frame</b> is read-only data with its label cut into the border. <b>cells</b> are a ruled grid.</p></header>
+    <div class="d-stage -bg" data-code>
+      <div class="g-grid" style="--g-min:260px;--g-gap:24px">
+        <div class="g-card">
+          <div class="g-stack" style="--g-gap:12px">
+            <span class="g-eyebrow">card</span>
+            <h3>centuryplay</h3>
+            <p class="g-soft g-small">stream android system audio to airplay speakers.</p>
+            <div class="g-row"><span class="g-chip">kotlin</span><span class="g-chip -accent">airplay 2</span></div>
+          </div>
+        </div>
+        <div class="g-frame">
+          <div class="g-frame-head"><span>pocketdeck</span><span>reply</span></div>
+          <p class="g-sub">you › rework the board so it's machine agnostic</p>
+          <p style="margin-top:8px">done. the board reads the host's os from deckd, so the labels say "linux cpu" here.</p>
+        </div>
+        <div class="g-frame -accent">
+          <div class="g-frame-head"><span>now</span><span>2m 12s</span></div>
+          <h4>editing views.tsx</h4>
+          <p class="g-sub g-accent">edit views.tsx (…)</p>
+          <p class="g-sub">· read deckconfig.ts<br>· bash bun test</p>
+        </div>
+      </div>
+      <div class="g-cells" style="--cols:3;margin-top:24px">
+        <div><span class="g-eyebrow">cell</span><p class="g-soft g-small" style="margin-top:8px">1px gaps over --g-line.</p></div>
+        <div><span class="g-eyebrow">cell</span><p class="g-soft g-small" style="margin-top:8px">--cols, --cols-md, --cols-sm.</p></div>
+        <div><span class="g-eyebrow">cell</span><p class="g-soft g-small" style="margin-top:8px">no radius, ever.</p></div>
+      </div>
+    </div>
+    <ul class="d-notes">
+      <li><b>.g-card.-flat</b>the app variant: gradient, 18px radius, hairline border. for tools and settings.</li>
+      <li><b>.g-frame.-accent</b>the one frame that is "now". <code>-dashed</code> for pending, <code>-quiet</code> for nested.</li>
+      <li><b>--g-frame-bg</b>set it to the surface behind the frame so the label cuts the line cleanly.</li>
+    </ul>
+  </article>
+
+  <article class="d-demo" id="data">
+    <header><h3>stat, meter, bars, rank</h3><span class="g-sub">data</span>
+      <p>numbers are big, tabular and plain; units drop to mute. every bar has a dithered remainder, so empty reads as "not yet", not as nothing.</p></header>
+    <div class="d-stage -bg" data-code>
+      <div class="g-grid" style="--g-min:260px;--g-gap:28px">
+        <div class="g-frame">
+          <div class="g-frame-head"><span>linux cpu</span><span><svg class="g-icon"><use href="#i-chip"/></svg></span></div>
+          <div class="g-stack" style="--g-gap:14px">
+            <div class="g-stat-value">12<small>%</small></div>
+            <div class="g-meter" style="--v:.12"></div>
+            <span class="g-stat-sub">8 cores · 3.4 ghz</span>
+          </div>
+        </div>
+        <div class="g-frame">
+          <div class="g-frame-head"><span>tablet</span><span><svg class="g-icon"><use href="#i-battery"/></svg></span></div>
+          <div class="g-stack" style="--g-gap:14px">
+            <div class="g-stat-value">76<small>%</small><span class="g-trend">↑</span></div>
+            <div class="g-meter -ok" style="--v:.76" role="meter" aria-valuenow="76" aria-valuemin="0" aria-valuemax="100" aria-label="battery"></div>
+            <span class="g-stat-sub">31 °c · 4.02 v · +420 ma</span>
+          </div>
+        </div>
+        <div class="g-frame">
+          <div class="g-frame-head"><span>output tokens · today</span></div>
+          <div class="g-stat -accent"><div class="g-stat-value">143.9k</div><span class="g-stat-sub">39.3m read · 99% cached · 144 msgs</span></div>
+        </div>
+      </div>
+      <div class="g-grid" style="--g-min:300px;--g-gap:28px;margin-top:28px">
+        <div class="g-frame">
+          <div class="g-frame-head"><span>by hour</span><span>peak 134.5k · 14h</span></div>
+          <div class="g-bars" style="--h:110px">
+            <i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:.1"></i>
+            <i style="--v:.25"></i><i style="--v:.15"></i><i style="--v:.4"></i><i style="--v:.62"></i><i style="--v:.5"></i><i style="--v:.75"></i><i class="is-now" style="--v:1"></i><i style="--v:.33"></i>
+            <i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i><i style="--v:0"></i>
+          </div>
+          <div class="g-axis"><span>0</span><span>6</span><span>12</span><span class="is-now">now</span><span>18</span><span>24</span></div>
+        </div>
+        <div class="g-frame">
+          <div class="g-frame-head"><span>projects</span><span>3 projects</span></div>
+          <ol class="g-rank">
+            <li style="--v:.89"><span>pocketdeck</span><i></i><b>128k</b><em>89%</em></li>
+            <li style="--v:.08"><span>dotfiles</span><i></i><b>11.0k</b><em>8%</em></li>
+            <li style="--v:.03"><span>api</span><i></i><b>4.7k</b><em>3%</em></li>
+          </ol>
+        </div>
+        <div class="g-row" style="gap:20px;align-items:stretch">
+          <div class="g-level"><span>71</span><div class="g-level-bar" style="--v:.71"></div></div>
+          <div class="g-stack" style="flex:1;--g-gap:18px;align-content:center">
+            <div class="g-meter -thin" style="--v:.4"></div>
+            <div class="g-meter -dim -round" style="--v:.78;--h:28px"></div>
+            <div class="g-meter -warn -thin" style="--v:.9"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="lists">
+    <header><h3>spec, table, timeline, list</h3><span class="g-sub">read-only rows</span>
+      <p>ruled rows, mono keys, sans values. no zebra stripes, no boxes around rows except in editable lists.</p></header>
+    <div class="d-stage -bg" data-code>
+      <div class="g-grid" style="--g-min:300px;--g-gap:32px">
+        <dl class="g-spec">
+          <dt>soc</dt><dd>mediatek mt6737m, 4× a53</dd>
+          <dt>display</dt><dd>1024×600 @ 60 hz, mediatek-drm</dd>
+          <dt>kernel</dt><dd>linux 7.0, alpine</dd>
+          <dt>gpu</dt><dd>mali-t720, panfrost</dd>
+        </dl>
+        <div class="g-frame">
+          <div class="g-frame-head"><span>network</span><span>-61 dbm</span></div>
+          <dl class="g-spec -plain"><dt class="g-mute">ip</dt><dd>10.0.0.15</dd><dt class="g-mute">usb</dt><dd>172.16.42.1</dd><dt class="g-mute">slot</dt><dd>b (a fallback)</dd></dl>
+        </div>
+      </div>
+      <div class="g-table-wrap" style="margin-top:28px">
+        <table class="g-table">
+          <thead><tr><th>project</th><th>what</th><th>stack</th><th class="-num">stars</th></tr></thead>
+          <tbody>
+            <tr><td>pocketdeck</td><td>a 2017 tablet as a 60 fps desk display</td><td class="-mono">rust · bun · pocketjs</td><td class="-num">128</td></tr>
+            <tr><td>nxnative</td><td>switch games running natively on apple silicon</td><td class="-mono">c++ · metal</td><td class="-num">64</td></tr>
+            <tr><td>centuryplay</td><td>android system audio to airplay</td><td class="-mono">kotlin</td><td class="-num">31</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="g-grid" style="--g-min:320px;--g-gap:32px;margin-top:28px">
+        <ol class="g-timeline">
+          <li class="is-now"><time>2025 — now</time><div><h4>embedded engineer</h4><p>linux bring-up, yocto layers, the occasional kernel patch.</p></div></li>
+          <li><time>2022 — 25</time><div><h4>fmi sofia</h4><p>computer science. haskell wordle happened here.</p></div></li>
+        </ol>
+        <ul class="g-list">
+          <li><span class="g-list-grip">⠿</span><span class="g-list-name">board</span><span class="g-list-desc">host and tablet vitals</span><label class="g-switch"><input type="checkbox" role="switch" checked aria-label="show board"></label></li>
+          <li class="is-drag"><span class="g-list-grip">⠿</span><span class="g-list-name">claude</span><span class="g-list-desc">live sessions, reply, step</span><label class="g-switch"><input type="checkbox" role="switch" checked aria-label="show claude"></label></li>
+          <li class="is-off"><span class="g-list-grip">⠿</span><span class="g-list-name">weather</span><span class="g-list-desc">hidden</span><label class="g-switch"><input type="checkbox" role="switch" aria-label="show weather"></label></li>
+        </ul>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="forms">
+    <header><h3>forms</h3><span class="g-sub">.g-field · .g-input · .g-check · .g-switch · .g-range · .g-swatches</span>
+      <p>labels are lowercase mono above the control. control borders use <code>line-3</code> so they pass 3:1. focus is the accent ring everywhere.</p></header>
+    <div class="d-stage -bg" data-code>
+      <form class="g-form -two" onsubmit="return false">
+        <div class="g-field"><label for="f-name">tile label</label><input class="g-input" id="f-name" value="awake"><span class="g-hint">shown under the icon.</span></div>
+        <div class="g-field"><label for="f-act">action</label><select class="g-input" id="f-act"><option>shell</option><option>app</option><option>url</option></select></div>
+        <div class="g-field"><label for="f-cmd">command</label><input class="g-input -mono" id="f-cmd" value="caffeinate -d" aria-invalid="true"><span class="g-hint">caffeinate is macos only on this host.</span></div>
+        <div class="g-field"><label for="f-host">host</label><input class="g-input" id="f-host" placeholder="10.0.0.15" disabled></div>
+        <div class="g-field" style="grid-column:1/-1"><label for="f-note">notes</label><textarea class="g-input" id="f-note">runs on the host, not the tablet.</textarea></div>
+        <div class="g-field"><label for="f-bri">brightness</label><input class="g-range" id="f-bri" type="range" min="0" max="100" value="78"></div>
+        <div class="g-field"><span class="g-label">colour</span>
+          <div class="g-swatches" role="radiogroup" aria-label="tile colour">
+            <label class="g-swatch" data-accent="blue"><input type="radio" name="sw" checked aria-label="blue"></label>
+            <label class="g-swatch" data-accent="violet"><input type="radio" name="sw" aria-label="violet"></label>
+            <label class="g-swatch" data-accent="emerald"><input type="radio" name="sw" aria-label="emerald"></label>
+            <label class="g-swatch" data-accent="amber"><input type="radio" name="sw" aria-label="amber"></label>
+            <label class="g-swatch" data-accent="rose"><input type="radio" name="sw" aria-label="rose"></label>
+            <label class="g-swatch" data-accent="latte"><input type="radio" name="sw" aria-label="latte"></label>
+            <label class="g-swatch" data-accent="zinc"><input type="radio" name="sw" aria-label="zinc"></label>
+          </div>
+        </div>
+        <div class="g-row" style="gap:20px">
+          <label class="g-check"><input type="checkbox" checked>run on tap</label>
+          <label class="g-check"><input type="checkbox">confirm first</label>
+          <label class="g-check"><input type="radio" name="r1" checked>host</label>
+          <label class="g-check"><input type="radio" name="r1">tablet</label>
+        </div>
+        <div class="g-row" style="gap:20px">
+          <label class="g-switch"><input type="checkbox" role="switch" checked>dim with host</label>
+          <label class="g-switch"><input type="checkbox" role="switch">ghost-touch filter</label>
+        </div>
+      </form>
+    </div>
+  </article>
+
+  <article class="d-demo" id="tile">
+    <header><h3>tile</h3><span class="g-sub">.g-tile</span>
+      <p>the deck's tappable shapes, m3 expressive. the shape says what it is: circles toggle, pills launch, arches step. press and the shape morphs. a toned tile (<code>is-on</code> or <code>aria-pressed</code>) takes its <code>data-accent</code>.</p></header>
+    <div class="d-stage" data-code>
+      <div style="display:grid;grid-template-columns:120px 1fr 1fr 1fr;grid-template-rows:auto auto;gap:14px;max-width:760px">
+        <button class="g-tile -arch" aria-label="volume up"><svg><use href="#i-volume"/></svg></button>
+        <button class="g-tile -circle" data-accent="emerald" aria-pressed="true" style="grid-row:span 2;align-self:center"><svg><use href="#i-mic"/></svg><span class="g-tile-sub"><span class="g-dot -round" style="background:currentColor;border:0;width:8px;height:8px"></span> live</span></button>
+        <button class="g-tile -pill" style="grid-column:span 2"><span class="g-tile-chip"><svg><use href="#i-spark"/></svg></span><span class="g-tile-label">claude</span></button>
+        <button class="g-tile -arch -down" aria-label="volume down"><svg><use href="#i-volume"/></svg></button>
+        <button class="g-tile" aria-label="terminal"><svg><use href="#i-terminal"/></svg></button>
+        <button class="g-tile -stadium" data-accent="latte" aria-pressed="true"><span class="g-tile-label"><svg class="g-icon" style="--s:26px"><use href="#i-cup"/></svg>awake</span><span class="g-tile-sub">caffeine</span></button>
+      </div>
+      <div class="g-row" style="margin-top:14px;gap:14px">
+        <button class="g-tile -stadium" data-accent="blue" aria-pressed="true" style="min-width:200px"><span class="g-tile-label"><svg class="g-icon" style="--s:26px"><use href="#i-timer"/></svg>24:58</span><span class="g-tile-sub">paused</span></button>
+        <button class="g-tile -square" data-accent="violet" aria-pressed="true" style="width:96px" aria-label="lock"><svg><use href="#i-lock"/></svg></button>
+        <button class="g-tile -square" style="width:96px" aria-label="display"><svg><use href="#i-display"/></svg></button>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="sheet">
+    <header><h3>sheet, toast, tooltip</h3><span class="g-sub">.g-sheet · g8row.toast() · data-g-tip</span>
+      <p>confirmations are sheets, not alerts: an icon, a lowercase question, what will happen, two pills. tone the whole sheet with <code>data-accent</code>.</p></header>
+    <div class="d-stage" data-code>
+      <div class="g-sheet" data-accent="rose" style="width:100%">
+        <span class="g-sheet-icon"><svg><use href="#i-power"/></svg></span>
+        <div class="g-sheet-body"><h4>reboot to android?</h4><span class="g-sub">touch filters paused while this is open</span></div>
+        <div class="g-sheet-actions"><button class="g-btn -soft -lg">cancel</button><button class="g-btn -fill -lg">reboot</button></div>
+      </div>
+      <div class="g-row" style="margin-top:20px">
+        <button class="g-btn" data-g-open="#demo-sheet">open as dialog</button>
+        <button class="g-btn -soft" onclick="g8row.toast('saved to deckd','ok')">toast</button>
+        <button class="g-btn -ghost -icon" data-g-tip="copy path" data-g-copy="~/src/pocketdeck" aria-label="copy path"><svg class="g-icon"><use href="#i-copy"/></svg></button>
+      </div>
+      <dialog class="g-sheet -bottom" id="demo-sheet" data-accent="amber">
+        <span class="g-sheet-icon"><svg><use href="#i-alert"/></svg></span>
+        <div class="g-sheet-body"><h4>discard 3 unsaved tiles?</h4><span class="g-sub">the deck keeps its last pushed layout</span></div>
+        <form method="dialog" class="g-sheet-actions"><button class="g-btn -soft">keep editing</button><button class="g-btn -fill">discard</button></form>
+      </dialog>
+    </div>
+  </article>
+
+  <article class="d-demo" id="console">
+    <header><h3>console, steps, empty</h3><span class="g-sub">.g-console · .g-steps · .g-empty · .g-skeleton</span>
+      <p>logs are mono on bg with the accent marking prompts. steps show a pipeline; the current one fills.</p></header>
+    <div class="d-stage -bg" data-code>
+      <div class="g-grid" style="--g-min:300px;--g-gap:24px">
+<pre class="g-console"><b>$</b> <i>./pd deploy</i>
+build    pocketdeck-ui (musl, release)
+push     ssh -R 7777 tablet
+<s>ok</s>       hot reload in 1.8 s
+<b>$</b> <i>./pd state</i>
+slot b · boot 0/3 · <u>android: recovery</u></pre>
+        <div class="g-stack">
+          <div class="g-steps"><span class="is-done">power</span><i>→</i><span class="is-done">flash</span><i>→</i><span class="is-on">boot</span><i>→</i><span>test</span></div>
+          <div class="g-empty"><svg><use href="#i-grid"/></svg>no tiles yet<button class="g-btn -sm -tonal"><svg class="g-icon"><use href="#i-plus"/></svg>add a tile</button></div>
+          <div class="g-stack" style="--g-gap:8px"><span class="g-skeleton" style="width:60%"></span><span class="g-skeleton" style="width:85%"></span><span class="g-skeleton" style="width:40%"></span></div>
+        </div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================================================ decor -->
+<section class="g-sec g-mark" id="decor">
+  <div class="g-head -flip">
+    <div class="g-deco"><div class="g-glyph -l" data-g-glyph="burst" data-rows="30"></div></div>
+    <div>
+      <span class="g-eyebrow">03 · decor</span>
+      <h2>the signature layer</h2>
+      <p>construction lines, ascii instruments, m3 shapes and light. all optional, all <code>aria-hidden</code>, and none of it carries information the page doesn't also state in text.</p>
+    </div>
+  </div>
+
+  <article class="d-demo" id="structure">
+    <header><h3>ground, rails, marks, light</h3><span class="g-sub">.g-canvas · .g-page · .g-mark · .g-glow · .g-lit</span>
+      <p>the page sits on a dotted ground inside dashed rails; each section's top rule ends in two square marks. glows sit behind heroes; the pointer light follows the cursor on cards and anything <code>.g-lit</code>.</p></header>
+    <div class="d-stage -flush" data-code>
+      <div class="g-dotted" style="padding:28px 24px">
+        <div class="g-page" style="max-width:640px">
+          <div class="g-sec g-mark -tight"><span class="g-eyebrow">section</span></div>
+          <div class="g-sec g-mark -tight g-glow"><h3>glow behind</h3></div>
+          <div class="g-sec g-mark -tight"><div class="g-lit g-frame" style="padding:28px"><span class="g-sub">.g-lit: move the pointer here</span></div></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="ascii">
+    <header><h3>ascii instruments</h3><span class="g-sub">data-g-ridges · data-g-trace · data-g-glyph</span>
+      <p>text drawings that scale with their container. the ridge field is the hero; the trace is a live level; the glyph is an m3 shape shaded in characters, drawn inside construction lines.</p></header>
+    <div class="d-stage -bg" data-code>
+      <div class="g-grid" style="--g-min:300px;--g-gap:28px;align-items:center">
+        <div class="g-ridges" data-g-ridges data-cols="64" data-rows="24" data-layers="14"></div>
+        <div class="g-stack">
+          <div class="g-frame"><div class="g-frame-head"><span>level</span><span>live</span></div><div class="g-trace" data-g-trace data-cols="44" data-rows="5" data-level=".65"></div></div>
+          <div class="g-frame"><div class="g-frame-head"><span>idle</span></div><div class="g-trace" data-g-trace data-cols="44" data-rows="3" data-level=".12"></div></div>
+        </div>
+      </div>
+      <div class="g-row" style="justify-content:space-around;margin-top:40px;gap:40px">
+        <div class="g-glyph" data-g-glyph="scallop" data-rows="22" data-fs="9"></div>
+        <div class="g-glyph" data-g-glyph="cookie" data-rows="22" data-fs="9"></div>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="shapes">
+    <header><h3>shapes, morph, wave</h3><span class="g-sub">.g-shape · .g-morph · .g-wave</span>
+      <p>m3 expressive. <code>.g-shape</code> clips anything (an accent block, an album cover) to cookie, clover, flower, burst, scallop, squircle or circle. <code>.g-morph</code> fans stacked squircles into a cookie on hover. <code>.g-wave</code> is centuryplay's progress bar.</p></header>
+    <div class="d-stage" data-code>
+      <div class="g-row" style="gap:20px">
+        <div class="g-shape -cookie" style="width:72px"></div>
+        <div class="g-shape -clover" style="width:72px"></div>
+        <div class="g-shape -flower" style="width:72px"></div>
+        <div class="g-shape -burst -spin" style="width:72px"></div>
+        <div class="g-shape -scallop" style="width:72px"></div>
+        <div class="g-shape -squircle" style="width:72px"></div>
+        <div class="g-shape -circle" style="width:72px;background:var(--g-container-hi)"></div>
+      </div>
+      <div class="g-row" style="gap:24px;margin-top:28px">
+        <span class="g-morph -hover" style="--size:72px"><i></i><i></i><i></i><svg><use href="#i-play"/></svg></span>
+        <span class="g-morph -cookie -spin" style="--size:72px"><i></i><i></i><i></i></span>
+        <span class="g-morph -cookie -busy -mute" style="--size:48px"><i></i><i></i><i></i><i></i></span>
+        <span class="g-morph -breathe" data-accent="emerald" style="--size:56px"><i></i><i></i><i></i><svg><use href="#i-mic"/></svg></span>
+      </div>
+      <div class="g-stack" style="margin-top:28px;max-width:560px">
+        <div class="g-wave" style="--v:.62" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100" aria-label="playback"></div>
+        <div class="g-wave -still" style="--v:.3" data-accent="violet" role="progressbar" aria-valuenow="30" aria-label="paused"></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- ============================================================ patterns -->
+<section class="g-sec g-mark" id="patterns">
+  <div class="g-head">
+    <div class="g-deco"><div class="g-glyph -r" data-g-glyph="cookie"></div></div>
+    <div>
+      <span class="g-eyebrow">04 · patterns</span>
+      <h2>compositions</h2>
+      <p>whole screens built from the parts. full pages live in <code>templates/</code>: <a href="../templates/site.html">site</a>, <a href="../templates/app.html">app</a>, <a href="../templates/deck.html">deck</a>.</p>
+    </div>
+  </div>
+
+  <article class="d-demo" id="deck">
+    <header><h3>deck</h3><span class="g-sub">.g-deck · .g-rail</span>
+      <p>pocketdeck's layout: a rail with the clock and status, a nav strip, framed panes. the clock is live.</p></header>
+    <div class="d-stage -flush" data-code>
+      <div class="g-deck" style="border-radius:0;box-shadow:none">
+        <aside class="g-rail" data-g-clock>
+          <div class="g-rail-time"><span data-h>14</span><span data-m>56</span></div>
+          <div class="g-rail-date"><span data-day>mon</span><span data-date>23 nov</span></div>
+          <div class="g-rail-meta"><span>claude</span><span class="-warn">● 1 wait</span><span>76%↑</span></div>
+        </aside>
+        <div class="g-deck-main">
+          <nav class="g-nav -center" style="--n:5" aria-label="deck"><a href="#deck" aria-current="page">board</a><a href="#deck">deck</a><a href="#deck" class="is-alert">claude</a><a href="#deck">usage</a><a href="#deck">music</a></nav>
+          <div class="g-deck-body">
+            <div class="g-grid" style="--g-min:220px">
+              <div class="g-frame"><div class="g-frame-head"><span>linux ram</span><span><svg class="g-icon"><use href="#i-chip"/></svg></span></div>
+                <div class="g-stack" style="--g-gap:12px"><div class="g-stat-value">64<small>%</small></div><div class="g-meter" style="--v:.64"></div><span class="g-stat-sub">10.1 / 15.6 gb</span></div></div>
+              <div class="g-frame"><div class="g-frame-head"><span>tablet ram</span></div>
+                <div class="g-stack" style="--g-gap:12px"><div class="g-stat-value">725<small>mb</small></div><div class="g-meter" style="--v:.84"></div><span class="g-stat-sub">free of 861 mb</span></div></div>
+            </div>
+            <div class="g-row -between">
+              <div class="g-frame" style="flex:1;margin:0;padding:14px 16px 12px"><div class="g-frame-head"><span>link</span></div><span class="g-sub"><span class="g-dot -ok -round"></span> usb · ssh &nbsp; 60 fps &nbsp; up 3h 12m</span></div>
+              <div class="g-seg" role="radiogroup" aria-label="history"><label><input type="radio" name="dk"><span>1m</span></label><label><input type="radio" name="dk" checked><span>10m</span></label><label><input type="radio" name="dk"><span>1h</span></label></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="player">
+    <header><h3>now playing</h3><span class="g-sub">.g-player · .g-art</span>
+      <p>cover art clipped to a shape (or the shape itself when there is no art), an accent frame for what's live, a dithered seek bar, one big round control.</p></header>
+    <div class="d-stage -bg" data-code>
+      <div class="g-stack" style="--g-gap:24px">
+        <div class="g-player">
+          <div class="g-art"><div class="g-shape -clover"></div></div>
+          <div class="g-frame -accent" style="margin:0">
+            <div class="g-frame-head"><span>now playing</span><span><svg class="g-icon"><use href="#i-music"/></svg></span></div>
+            <h3>windowlicker</h3>
+            <p class="g-lead" style="margin-top:12px">aphex twin<br>windowlicker ep</p>
+            <p class="g-sub" style="margin-top:12px">spotify · linux</p>
+          </div>
+        </div>
+        <div class="g-player-bar"><span>2:41</span><div class="g-meter" style="--v:.44;--h:28px"></div><span>6:07</span></div>
+        <div class="g-player-ctl">
+          <div class="g-row"><button class="g-btn -ghost -icon" aria-label="shuffle"><svg class="g-icon"><use href="#i-shuffle"/></svg></button><button class="g-btn -ghost -icon" aria-pressed="true" aria-label="repeat"><svg class="g-icon"><use href="#i-repeat"/></svg></button></div>
+          <div class="g-row" style="gap:20px"><button class="g-btn -ghost -icon -lg" aria-label="previous"><svg class="g-icon"><use href="#i-prev"/></svg></button><button class="g-btn -fill -icon -main" aria-label="pause"><svg class="g-icon"><use href="#i-pause"/></svg></button><button class="g-btn -ghost -icon -lg" aria-label="next"><svg class="g-icon"><use href="#i-next"/></svg></button></div>
+          <div class="g-row" style="min-width:160px;flex-wrap:nowrap"><svg class="g-icon g-mute"><use href="#i-volume"/></svg><div class="g-meter" style="--v:.62;flex:1"></div></div>
+        </div>
+      </div>
+    </div>
+  </article>
+
+  <article class="d-demo" id="feature">
+    <header><h3>feature row</h3><span class="g-sub">.g-feature · .-flip</span>
+      <p>the site's project rows: text on one side, a live visual on the other, alternating down the page. lives inside a <code>.g-card</code>.</p></header>
+    <div class="d-stage -bg" data-code>
+      <article class="g-card">
+        <div class="g-feature">
+          <div class="g-feature-text">
+            <div class="g-feature-top"><div class="g-shape -cookie" style="width:48px"></div><span class="g-eyebrow">android · kotlin</span></div>
+            <h3>centuryplay</h3>
+            <p>system audio from any android phone to any airplay speaker, with the latency of a cable.</p>
+            <div class="g-row"><a class="g-btn -fill" href="#feature">read more<svg class="g-icon"><use href="#i-arrow-right"/></svg></a><a class="g-btn" href="#feature"><svg class="g-icon"><use href="#i-github"/></svg>source</a></div>
+          </div>
+          <div class="g-stack" style="--g-gap:10px">
+            <ul class="g-list -rules" style="font-size:15px">
+              <li><span class="g-dot -on -round"></span><span class="g-list-desc">living room · homepod</span><span class="g-sub">airplay 2</span></li>
+              <li><span class="g-dot -round"></span><span class="g-list-desc">kitchen · sonos one</span><span class="g-sub">airplay 2</span></li>
+            </ul>
+            <div class="g-wave" style="--v:.66"></div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </article>
+</section>
+
+<!-- ============================================================ usage -->
+<section class="g-sec g-mark" id="usage">
+  <div class="g-head -flip">
+    <div class="g-deco"><div class="g-glyph -l" data-g-glyph="flower" data-rows="30"></div></div>
+    <div>
+      <span class="g-eyebrow">05 · usage</span>
+      <h2>use it</h2>
+      <p>copy <code>dist/</code> into a project (or point at it), link one stylesheet, optionally two scripts.</p>
+    </div>
+  </div>
+  <div class="g-grid" style="--g-min:340px;--g-gap:28px">
+<pre class="g-console"><b>&lt;!-- in &lt;head&gt; --&gt;</b>
+&lt;html <i>data-theme="dark" data-accent="blue"</i>&gt;
+&lt;link rel="stylesheet" href="g8row/g8row.min.css"&gt;
+&lt;script src="g8row/icons.js" defer&gt;&lt;/script&gt;
+&lt;script src="g8row/g8row.js" defer&gt;&lt;/script&gt;
+
+<b>&lt;!-- the page --&gt;</b>
+&lt;body class="g-canvas"&gt;
+  &lt;div class="g-page"&gt;
+    &lt;nav class="g-nav"&gt;…&lt;/nav&gt;
+    &lt;section class="g-sec g-mark"&gt;…&lt;/section&gt;
+  &lt;/div&gt;
+&lt;/body&gt;</pre>
+<pre class="g-console"><b>/* your own css: only tokens, never hex */</b>
+.player-time {
+  font: var(--g-fs-xl)/1 var(--g-mono);
+  color: var(--g-mute);
+  padding: var(--g-sp-2) var(--g-sp-4);
+  border-radius: var(--g-r-pill);
+  transition: color var(--g-dur-base) var(--g-ease);
+}
+
+<b>/* change the system */</b>
+<i>edit tokens/tokens.json or css/*.css</i>
+<i>python tools/build.py</i>     <s>→ dist/, pocketjs/g8row.ts, contrast report</s></pre>
+  </div>
+  <ul class="d-notes" style="margin-top:28px">
+    <li><b>data-theme</b>dark (default), light, auto. set on html or any element. g8row.js remembers the visitor's choice.</li>
+    <li><b>data-accent</b>blue, violet, emerald, amber, rose, latte, zinc. on html for the project, on an element for a scoped tone.</li>
+    <li><b>pocketjs</b>import <code>G</code>, <code>ACCENTS</code>, <code>T</code> from <code>pocketjs/g8row.ts</code>; it's the same tokens as hex + class literals.</li>
+    <li><b>naming</b>block <code>.g-x</code>, part <code>.g-x-part</code>, modifier <code>.-mod</code>, state <code>aria-*</code> or <code>.is-*</code>, token <code>--g-*</code>.</li>
+    <li><b>adding a part</b>tokens only; pick round (pressable) or framed (readable); give it hover, focus, active, disabled; check it in light.</li>
+    <li><b>budget</b>css under 20 kb gzip, js optional and under 8 kb, two font families, no frameworks.</li>
+  </ul>
+</section>
+
+</main>
+
+<footer class="g-foot">
+  <div class="g-foot-links">
+    <p>built from g8row.xyz and pocketdeck. use it for anything of yours.</p>
+    <div class="g-row"><a class="g-btn" href="../README.md">readme</a><a class="g-btn -fill" href="../templates/site.html">start from a template<svg class="g-icon"><use href="#i-arrow-right"/></svg></a></div>
+  </div>
+  <p class="g-word" aria-hidden="true">g8row</p>
+</footer>
+<div class="g-colophon"><span>geist + geist mono · sil ofl</span><span>v1.0.0 · tokens/tokens.json</span></div>
+</div>
+
+<div class="d-tools" role="toolbar" aria-label="theme and accent">
+  <button class="g-btn -icon -sm -ghost" data-g-theme-cycle aria-label="theme"><svg class="g-icon"><use href="#i-moon"/></svg></button>
+  <div class="g-swatches" role="radiogroup" aria-label="accent">
+    <label class="g-swatch" data-accent="blue"><input type="radio" name="tool-acc" data-g-accent-set="blue" aria-label="blue"></label>
+    <label class="g-swatch" data-accent="violet"><input type="radio" name="tool-acc" data-g-accent-set="violet" aria-label="violet"></label>
+    <label class="g-swatch" data-accent="emerald"><input type="radio" name="tool-acc" data-g-accent-set="emerald" aria-label="emerald"></label>
+    <label class="g-swatch" data-accent="amber"><input type="radio" name="tool-acc" data-g-accent-set="amber" aria-label="amber"></label>
+    <label class="g-swatch" data-accent="rose"><input type="radio" name="tool-acc" data-g-accent-set="rose" aria-label="rose"></label>
+    <label class="g-swatch" data-accent="latte"><input type="radio" name="tool-acc" data-g-accent-set="latte" aria-label="latte"></label>
+    <label class="g-swatch" data-accent="zinc"><input type="radio" name="tool-acc" data-g-accent-set="zinc" aria-label="zinc"></label>
+  </div>
+</div>
+</body>
+</html>

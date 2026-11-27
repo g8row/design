@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>pocketdeck</title>
+<meta name="description" content="a project page built with the g8row design system.">
+<!-- restore the visitor's theme before paint -->
+<script>try{var t=localStorage.getItem("g8row-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<link rel="stylesheet" href="../dist/g8row.min.css">
+<script src="../dist/icons.js" defer></script>
+<script src="../dist/g8row.js" defer></script>
+</head>
+<!-- template: a project or personal page. one hero, a facts strip, alternating sections, a footer word.
+     swap the copy, keep the rhythm: head -> content -> head (flipped) -> content. -->
+<body class="g-canvas">
+<a class="g-skip" href="#main">skip to content</a>
+<div class="g-page">
+
+<nav class="g-nav" style="--n:5" aria-label="sections">
+  <a href="#work">work</a><a href="#how">how</a><a href="#status">status</a><a href="#log">log</a><a href="#contact">contact</a>
+</nav>
+
+<main id="main">
+<header class="g-hero">
+  <div class="g-hero-top"><span>lenovo tab 7 · mt6737m · linux 7.0</span><span>2017 hardware, 60 fps</span></div>
+  <div class="g-hero-field g-fade"><div class="g-ridges" data-g-ridges></div></div>
+  <div class="g-hero-name">
+    <h1 class="g-name"><span>pocket</span><span class="-handle">deck</span></h1>
+    <p class="g-hero-tag">a cracked tablet turned into <em>a desk display for claude code.</em></p>
+  </div>
+</header>
+
+<div class="g-cells -open g-facts" style="--cols:4">
+  <div><b>60 fps</b><span>drm/kms, panfrost, no compositor</span></div>
+  <div><b>~2 s</b><span>save a file, the tablet reloads</span></div>
+  <div><b>6 pages</b><span>board, deck, claude, usage, music, settings</span></div>
+  <div><b>0 android</b><span>mainline linux, android kept in recovery</span></div>
+</div>
+
+<section class="g-sec g-mark" id="work">
+  <div class="g-head">
+    <div class="g-deco"><div class="g-glyph -r" data-g-glyph="clover"></div></div>
+    <div>
+      <span class="g-eyebrow">01 · what it does</span>
+      <h2>everything on the desk, nothing on the screen</h2>
+      <p>sessions, a stream-deck grid, now playing and vitals live on a 7" panel next to the keyboard.</p>
+    </div>
+  </div>
+  <div class="g-features">
+    <article class="g-card">
+      <div class="g-feature">
+        <div class="g-feature-text">
+          <div class="g-feature-top"><div class="g-shape -cookie" style="width:48px"></div><span class="g-eyebrow">claude</span></div>
+          <h3>answer from the tablet</h3>
+          <p>live sessions, the current step, context used. approve plans and answer questions with a tap.</p>
+          <div class="g-row"><span class="g-chip -accent">hooks</span><span class="g-chip">bun</span><span class="g-chip">json lines</span></div>
+        </div>
+        <div class="g-frame -accent" style="--g-frame-bg:var(--g-container)">
+          <div class="g-frame-head"><span>now</span><span>2m 12s</span></div>
+          <h4>editing views.tsx</h4>
+          <p class="g-sub" style="margin-top:8px">· read deckconfig.ts<br>· edit views.tsx<br>· bash bun test</p>
+          <div class="g-row -between" style="margin-top:16px"><span class="g-sub">context</span><span class="g-sub">280k / 1m</span></div>
+          <div class="g-meter" style="--v:.28;--h:20px;margin-top:6px"></div>
+        </div>
+      </div>
+    </article>
+    <article class="g-card">
+      <div class="g-feature -flip">
+        <div class="g-feature-text">
+          <div class="g-feature-top"><div class="g-shape -flower" style="width:48px"></div><span class="g-eyebrow">deck</span></div>
+          <h3>a grid you can press</h3>
+          <p>shell commands, apps and urls run on the host. circles toggle, pills launch, and the shape morphs under your finger.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px">
+          <button class="g-tile -circle" data-accent="emerald" aria-pressed="true"><svg><use href="#i-mic"/></svg><span class="g-tile-sub">live</span></button>
+          <button class="g-tile -pill" style="grid-column:span 2"><span class="g-tile-chip"><svg><use href="#i-spark"/></svg></span><span class="g-tile-label">claude</span></button>
+          <button class="g-tile" aria-label="terminal"><svg><use href="#i-terminal"/></svg></button>
+          <button class="g-tile -stadium" data-accent="latte" aria-pressed="true" style="grid-column:span 2"><span class="g-tile-label"><svg class="g-icon" style="--s:24px"><use href="#i-cup"/></svg>awake</span><span class="g-tile-sub">caffeine</span></button>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="g-sec g-mark" id="how">
+  <div class="g-head -flip">
+    <div class="g-deco"><div class="g-glyph -l" data-g-glyph="flower" data-rows="30"></div></div>
+    <div>
+      <span class="g-eyebrow">02 · how it fits</span>
+      <h2>a daemon, a link, a tiny ui host</h2>
+      <p>deckd on the host collects state and runs actions; the tablet draws it.</p>
+    </div>
+  </div>
+  <div class="g-grid" style="--g-min:300px;--g-gap:32px">
+    <dl class="g-spec">
+      <dt>host</dt><dd>deckd (bun): providers, actions, hooks, deck studio</dd>
+      <dt>link</dt><dd>usb network, ssh -R, tcp :7777, json lines</dd>
+      <dt>tablet</dt><dd>pocketjs linux host (rust/musl), quickjs runs the tsx app</dd>
+      <dt>boot</dt><dd>lk → u-boot → linux (slots a/b), android in recovery</dd>
+    </dl>
+<pre class="g-console"><b>$</b> <i>./pd deploy</i>
+build    pocketdeck-ui (musl, release)
+push     ssh -R 7777 tablet
+<s>ok</s>       hot reload in 1.8 s
+<b>$</b> <i>./pd state</i>
+slot b · boot 0/3 · android: recovery</pre>
+  </div>
+</section>
+
+<section class="g-sec g-mark" id="status">
+  <div class="g-head">
+    <div class="g-deco"><div class="g-glyph -r" data-g-glyph="cookie" data-rows="30"></div></div>
+    <div><span class="g-eyebrow">03 · status</span><h2>what works</h2></div>
+  </div>
+  <div class="g-table-wrap">
+    <table class="g-table">
+      <thead><tr><th>part</th><th>state</th><th>notes</th></tr></thead>
+      <tbody>
+        <tr><td>display</td><td><span class="g-chip -ok">works</span></td><td class="-mono">mediatek-drm, 60 hz</td></tr>
+        <tr><td>gpu</td><td><span class="g-chip -ok">works</span></td><td class="-mono">panfrost; no dvfs yet</td></tr>
+        <tr><td>bluetooth</td><td><span class="g-chip -warn">partial</span></td><td class="-mono">powers on, scans find nothing</td></tr>
+        <tr><td>modem</td><td><span class="g-chip -outline">not planned</span></td><td class="-mono">—</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="g-sec g-mark" id="log">
+  <div class="g-head -flip">
+    <div class="g-deco"><div class="g-glyph -l" data-g-glyph="burst" data-rows="30"></div></div>
+    <div><span class="g-eyebrow">04 · log</span><h2>how it got here</h2></div>
+  </div>
+  <ol class="g-timeline">
+    <li class="is-now"><time>nov 2026</time><div><h4>the redesign</h4><p>six pages, the rail, hot reload, deck actions, claude hooks.</p></div></li>
+    <li><time>sep 2026</time><div><h4>mainline linux</h4><p>android moved to recovery; u-boot in boot; slots a/b with a boot counter.</p></div></li>
+    <li><time>2025</time><div><h4>the android era</h4><p>rooted, debloated, a webview at 30 fps. tag android-era-final.</p></div></li>
+  </ol>
+</section>
+</main>
+
+<footer class="g-foot" id="contact">
+  <div class="g-foot-links">
+    <p>built in pair work with claude code. mit licensed.</p>
+    <div class="g-row">
+      <a class="g-btn" href="https://github.com/g8row"><svg class="g-icon"><use href="#i-github"/></svg>source</a>
+      <button class="g-btn -icon -ghost" data-g-theme-cycle aria-label="theme"><svg class="g-icon"><use href="#i-moon"/></svg></button>
+    </div>
+  </div>
+  <p class="g-word" aria-hidden="true">pocketdeck</p>
+</footer>
+<div class="g-colophon"><span>g8row design system</span><span>geist + geist mono</span></div>
+</div>
+</body>
+</html>

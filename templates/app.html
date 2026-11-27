@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="blue">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>deck studio</title>
+<meta name="description" content="an app / tool shell built with the g8row design system.">
+<script>try{var t=localStorage.getItem("g8row-theme"),a=localStorage.getItem("g8row-accent");if(t)document.documentElement.dataset.theme=t;if(a)document.documentElement.dataset.accent=a}catch(e){}</script>
+<link rel="stylesheet" href="../dist/g8row.min.css">
+<script src="../dist/icons.js" defer></script>
+<script src="../dist/g8row.js" defer></script>
+</head>
+<!-- template: a small tool (settings, a config ui, a dashboard). sticky nav, flat cards, forms, a list,
+     one primary action per screen, confirmations in a sheet. -->
+<body class="g-canvas">
+<div class="g-page -app">
+
+<nav class="g-nav -sticky" style="--n:4" aria-label="studio">
+  <a href="#panes" aria-current="page">panes</a><a href="#tiles">tiles</a><a href="#tablet">tablet</a><a href="#about">about</a>
+</nav>
+
+<section class="g-sec">
+  <div class="g-app-head">
+    <div>
+      <span class="g-eyebrow">pocketdeck</span>
+      <h1>deck <span class="g-accent">studio</span></h1>
+      <p class="g-sub">configure panes and tiles. changes push to the tablet when you save.</p>
+    </div>
+    <div class="g-row" style="gap:12px">
+      <span class="g-chip -ok"><span class="g-dot -ok -round -pulse"></span>tablet connected</span>
+      <button class="g-btn -icon -ghost" data-g-theme-cycle aria-label="theme"><svg class="g-icon"><use href="#i-moon"/></svg></button>
+      <button class="g-btn -fill" onclick="g8row.toast('pushed to tablet','ok')"><svg class="g-icon"><use href="#i-arrow-up"/></svg>save + push</button>
+    </div>
+  </div>
+</section>
+
+<section class="g-sec g-mark" id="panes">
+  <div class="g-row -between" style="margin-bottom:16px"><h3>panes</h3><span class="g-sub">drag to reorder · 5 of 6 shown</span></div>
+  <ul class="g-list">
+    <li><span class="g-list-grip">⠿</span><span class="g-list-name">board</span><span class="g-list-desc">host and tablet vitals, 1m / 10m / 1h</span><label class="g-switch"><input type="checkbox" role="switch" checked aria-label="board"></label></li>
+    <li><span class="g-list-grip">⠿</span><span class="g-list-name">deck</span><span class="g-list-desc">tappable actions that run on the host</span><label class="g-switch"><input type="checkbox" role="switch" checked aria-label="deck"></label></li>
+    <li class="is-on"><span class="g-list-grip">⠿</span><span class="g-list-name">claude</span><span class="g-list-desc">sessions, reply, current step, context</span><label class="g-switch"><input type="checkbox" role="switch" checked aria-label="claude"></label></li>
+    <li><span class="g-list-grip">⠿</span><span class="g-list-name">usage</span><span class="g-list-desc">today's tokens by hour and project</span><label class="g-switch"><input type="checkbox" role="switch" checked aria-label="usage"></label></li>
+    <li class="is-off"><span class="g-list-grip">⠿</span><span class="g-list-name">weather</span><span class="g-list-desc">hidden</span><label class="g-switch"><input type="checkbox" role="switch" aria-label="weather"></label></li>
+  </ul>
+</section>
+
+<section class="g-sec g-mark" id="tiles">
+  <div class="g-row -between" style="margin-bottom:16px"><h3>tile</h3><span class="g-sub">deck · row 2 · col 3</span></div>
+  <div class="g-card -flat">
+    <form class="g-form -two" onsubmit="return false">
+      <div class="g-field"><label for="t-label">label</label><input class="g-input" id="t-label" value="awake"></div>
+      <div class="g-field"><label for="t-sub">sub</label><input class="g-input" id="t-sub" value="caffeine"></div>
+      <div class="g-field"><label for="t-kind">action</label><select class="g-input" id="t-kind"><option>shell</option><option>app</option><option>url</option><option>toggle</option></select></div>
+      <div class="g-field"><label for="t-shape">shape</label>
+        <div class="g-seg -sm" role="radiogroup" aria-label="shape" id="t-shape">
+          <label><input type="radio" name="shape"><span>circle</span></label>
+          <label><input type="radio" name="shape"><span>pill</span></label>
+          <label><input type="radio" name="shape" checked><span>stadium</span></label>
+          <label><input type="radio" name="shape"><span>square</span></label>
+        </div>
+      </div>
+      <div class="g-field" style="grid-column:1/-1"><label for="t-cmd">command</label><textarea class="g-input" id="t-cmd">caffeinate -d</textarea><span class="g-hint">runs on the host with your shell's environment.</span></div>
+      <div class="g-field"><span class="g-label">colour</span>
+        <div class="g-swatches -lg" role="radiogroup" aria-label="tile colour">
+          <label class="g-swatch" data-accent="blue"><input type="radio" name="c" aria-label="blue"></label>
+          <label class="g-swatch" data-accent="violet"><input type="radio" name="c" aria-label="violet"></label>
+          <label class="g-swatch" data-accent="emerald"><input type="radio" name="c" aria-label="emerald"></label>
+          <label class="g-swatch" data-accent="latte"><input type="radio" name="c" checked aria-label="latte"></label>
+          <label class="g-swatch" data-accent="zinc"><input type="radio" name="c" aria-label="zinc"></label>
+        </div>
+      </div>
+      <div class="g-field"><span class="g-label">behaviour</span>
+        <label class="g-check"><input type="checkbox" checked>stays on until tapped again</label>
+        <label class="g-check"><input type="checkbox">ask before running</label>
+      </div>
+      <div class="g-row -between" style="grid-column:1/-1;border-top:1px solid var(--g-line);padding-top:16px">
+        <button class="g-btn -danger" type="button" data-g-open="#confirm"><svg class="g-icon"><use href="#i-x"/></svg>remove tile</button>
+        <div class="g-row"><button class="g-btn -ghost" type="reset">reset</button><button class="g-btn -fill" type="button" onclick="g8row.toast('tile saved','ok')">save tile</button></div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section class="g-sec g-mark" id="tablet">
+  <div class="g-row -between" style="margin-bottom:16px"><h3>tablet</h3><span class="g-sub">tb-7304x · slot b</span></div>
+  <div class="g-grid" style="--g-min:240px">
+    <div class="g-frame"><div class="g-frame-head"><span>battery</span><span>charging</span></div>
+      <div class="g-stack" style="--g-gap:12px"><div class="g-stat-value">76<small>%</small><span class="g-trend">↑</span></div><div class="g-meter -ok" style="--v:.76"></div><span class="g-stat-sub">limit 80% · 31 °c</span></div></div>
+    <div class="g-frame"><div class="g-frame-head"><span>display</span><span>78%</span></div>
+      <div class="g-stack" style="--g-gap:14px"><input class="g-range" type="range" min="0" max="100" value="78" aria-label="brightness"><label class="g-switch"><input type="checkbox" role="switch" checked>dim with host</label></div></div>
+    <div class="g-frame"><div class="g-frame-head"><span>system</span><span>up 3h 12m</span></div>
+      <dl class="g-spec -plain" style="font-size:14px"><dt class="g-mute">build</dt><dd>ae95761</dd><dt class="g-mute">kernel</dt><dd>7.0.0-pd</dd><dt class="g-mute">ip</dt><dd>10.0.0.15</dd></dl></div>
+  </div>
+</section>
+
+<section class="g-sec g-mark" id="about">
+  <div class="g-empty"><svg><use href="#i-info"/></svg>deck studio is served by deckd on localhost:7778.<br>nothing here leaves your machine.</div>
+</section>
+
+<div class="g-colophon"><span>deckd 0.9 · bun</span><span>g8row design system</span></div>
+</div>
+
+<dialog class="g-sheet -bottom" id="confirm" data-accent="rose">
+  <span class="g-sheet-icon"><svg><use href="#i-alert"/></svg></span>
+  <div class="g-sheet-body"><h4>remove "awake"?</h4><span class="g-sub">the slot stays empty until you add another tile</span></div>
+  <form method="dialog" class="g-sheet-actions"><button class="g-btn -soft">cancel</button><button class="g-btn -fill" onclick="g8row.toast('tile removed','bad')">remove</button></form>
+</dialog>
+</body>
+</html>
