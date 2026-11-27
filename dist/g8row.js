@@ -3,7 +3,7 @@
 
      theme + accent   [data-g-theme-set="dark|light|auto"]  [data-g-theme-cycle]  [data-g-accent-set="violet"]
      pointer light    .g-card and .g-lit (hover devices only)
-     ascii            [data-g-ridges]  [data-g-trace]  [data-g-glyph="clover|cookie|flower|burst|scallop"]
+     ascii            [data-g-ridges]  [data-g-trace]  [data-g-glyph="clover|biscuit|flower|burst|scallop"]
      forms            input.g-range keeps its --v fill in sync
      dialogs          [data-g-open="#id"]  [data-g-close]   (backdrop click closes)
      copy             [data-g-copy="text or #selector"]
@@ -191,7 +191,7 @@
   }
 
   // ------------------------------------------------------------ glyph: an ascii-shaded m3 shape inside construction lines
-  const SHAPES = { cookie: [9, 0.1], clover: [4, 0.3], flower: [8, 0.16], burst: [12, 0.07], scallop: [6, 0.12] };
+  const SHAPES = { biscuit: [9, 0.1], cookie: [9, 0.1], clover: [4, 0.3], flower: [8, 0.16], burst: [12, 0.07], scallop: [6, 0.12] };
   const RAMP = " .,:;-=+*#%";
   function glyph(el) {
     const name = el.dataset.gGlyph in SHAPES ? el.dataset.gGlyph : "clover";

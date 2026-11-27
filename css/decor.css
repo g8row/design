@@ -81,7 +81,8 @@
 .g-wave.-still::before{animation:none}
 @keyframes g-wave{to{-webkit-mask-position:-40px 50%;mask-position:-40px 50%}}
 
-/* ---- morph: n rounded squares on one centre. aligned = squircle, fanned = cookie ---- */
+/* ---- morph: n rounded squares on one centre. aligned = squircle, fanned = biscuit (m3 "cookie").
+   -cookie still works but is deprecated: content blockers hide classes containing "-cookie". ---- */
 @property --g-spread{syntax:"<angle>";inherits:true;initial-value:0deg}
 @property --g-turn{syntax:"<angle>";inherits:true;initial-value:0deg}
 .g-morph{--size:64px;position:relative;display:inline-grid;place-items:center;flex:none;width:var(--size);height:var(--size);color:var(--g-on-accent);
@@ -90,8 +91,8 @@
 .g-morph>i:nth-child(2){--k:1}.g-morph>i:nth-child(3){--k:2}.g-morph>i:nth-child(4){--k:3}
 .g-morph>:not(i){position:relative}
 .g-morph>svg{width:42%;height:42%}
-.g-morph.-cookie,.g-morph.-hover:hover,:hover>.g-morph.-hover{--g-spread:30deg}
-.g-morph.-cookie:has(>i:nth-child(4)){--g-spread:22.5deg}
+.g-morph.-biscuit,.g-morph.-cookie,.g-morph.-hover:hover,:hover>.g-morph.-hover{--g-spread:30deg}
+.g-morph:is(.-biscuit,.-cookie):has(>i:nth-child(4)){--g-spread:22.5deg}
 .g-morph.-spin{animation:g-turn 14s linear infinite}
 .g-morph.-busy{animation:g-turn 2.4s linear infinite}
 .g-morph.-breathe>i{animation:g-breathe 2s ease-in-out infinite}

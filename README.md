@@ -31,9 +31,9 @@ A project can get it three ways. `dist/` is committed, so all three need no buil
 
 ```sh
 # 1. from the CDN (pin a tag)
-https://cdn.jsdelivr.net/gh/g8row/design@v1.1.0/dist/g8row.min.css
-https://cdn.jsdelivr.net/gh/g8row/design@v1.1.0/dist/g8row.js
-https://cdn.jsdelivr.net/gh/g8row/design@v1.1.0/dist/icons.js
+https://cdn.jsdelivr.net/gh/g8row/design@v1.2.0/dist/g8row.min.css
+https://cdn.jsdelivr.net/gh/g8row/design@v1.2.0/dist/g8row.js
+https://cdn.jsdelivr.net/gh/g8row/design@v1.2.0/dist/icons.js
 
 # 2. as a submodule, then link g8row/dist/g8row.min.css
 git submodule add https://github.com/g8row/design g8row
@@ -174,12 +174,16 @@ Utilities: `.g-row` (`-between` `-end`), `.g-stack`, `.g-grid` (`--g-min` `--g-g
 | pointer light | `.g-card` or `.g-lit` | needs g8row.js, hover devices only |
 | ridge field | `<div class="g-ridges" data-g-ridges>` | `data-cols` `data-rows` `data-layers` `data-speed` |
 | trace | `<div class="g-trace" data-g-trace data-level=".6">` | or `el.g8rowLevel = () => n` |
-| glyph | `<div class="g-glyph -r" data-g-glyph="clover">` inside `.g-deco` | clover, cookie, flower, burst, scallop |
-| shapes | `.g-shape.-cookie` … `-squircle` `-circle` | clip-path, works on `img` |
-| morph | `.g-morph` > 3–4 `<i>` | `-cookie` `-hover` `-spin` `-busy` `-breathe` `-mute` |
+| glyph | `<div class="g-glyph -r" data-g-glyph="clover">` inside `.g-deco` | clover, biscuit, flower, burst, scallop |
+| shapes | `.g-shape.-biscuit` … `-squircle` `-circle` | clip-path, works on `img` |
+| morph | `.g-morph` > 3–4 `<i>` | `-biscuit` `-hover` `-spin` `-busy` `-breathe` `-mute` |
 | wave | `.g-wave` (`--v`) | `-still` when paused |
 
 Decor is `aria-hidden` and never the only place information lives.
+
+**Never put "cookie" in a class or id.** Content blockers (uBlock Origin, Helium's built-in filters, EasyList
+Cookie) hide elements like `.x.-cookie` or `#s-cookie` as cookie banners. Material 3's "cookie" shape is called
+`biscuit` here; `-cookie` still works as a deprecated alias but will be removed in 2.0.
 
 ## Patterns and templates
 
