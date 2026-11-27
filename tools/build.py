@@ -105,6 +105,8 @@ def build_tokens_css():
         for n in names[1:]:
             r.append(block('%s[data-accent="%s"], %s [data-accent="%s"]' % (theme_sel, n, theme_sel, n), accent_vars(n, "light")))
         return "".join(r)
+    global DARK_ONLY  # dark theme + dark accent tones only, for dark-only sites (dist/g8row.tokens.dark.css)
+    DARK_ONLY = "".join(out[:5]) + "".join(out[7:])
     out.append(light_rules('[data-theme="light"]'))
     out.append("@media (prefers-color-scheme: light) {\n" + light_rules('[data-theme="auto"]') + "}\n")
     open(P("css", "tokens.css"), "w", encoding="utf-8", newline="\n").write("".join(out))
@@ -246,6 +248,11 @@ def bundle():
     open(P("dist", "g8row.css"), "w", encoding="utf-8", newline="\n").write(css)
     mini = "/*! g8row v%s */" % ver + minify(css)
     open(P("dist", "g8row.min.css"), "w", encoding="utf-8", newline="\n").write(mini)
+    # tokens-only bundles (fonts + custom properties, no components) for sites with their own css
+    fonts = open(P("css", "fonts.css"), encoding="utf-8").read()
+    full_tokens = open(P("css", "tokens.css"), encoding="utf-8").read()
+    for name, body in (("g8row.tokens.css", full_tokens), ("g8row.tokens.dark.css", DARK_ONLY)):
+        open(P("dist", name), "w", encoding="utf-8", newline="\n").write("/*! g8row v%s tokens */" % ver + minify(fonts + body))
     shutil.copy(P("js", "g8row.js"), P("dist", "g8row.js"))
     shutil.copy(P("icons", "icons.svg"), P("dist", "icons.svg"))
     ids = build_icons_js()
@@ -262,6 +269,9 @@ def bundle():
     js = open(P("js", "g8row.js"), "rb").read()
     print("  dist/g8row.min.css  %6.1f KB  (%.1f KB gzip)" % (len(mini) / 1024, gz(mini.encode()) / 1024))
     print("  dist/g8row.js       %6.1f KB  (%.1f KB gzip)" % (len(js) / 1024, gz(js) / 1024))
+    for name in ("g8row.tokens.css", "g8row.tokens.dark.css"):
+        b = open(P("dist", name), "rb").read()
+        print("  dist/%-21s %5.1f KB  (%.1f KB gzip)" % (name, len(b) / 1024, gz(b) / 1024))
 
 if __name__ == "__main__":
     rows, fails = check()

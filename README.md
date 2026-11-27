@@ -9,9 +9,9 @@ tokens/tokens.json    the source of truth: every colour, size, radius, duration
 css/                  fonts, tokens (generated), base, components, decor, shapes (generated), patterns
 js/g8row.js           optional behaviours (theme, pointer light, ascii, dialogs, copy, toast, clock)
 icons/icons.svg       the icon sprite, 24px, 1.75 stroke
-fonts/                geist + geist mono (SIL OFL 1.1)
+fonts/                geist + geist mono, latin + cyrillic subsets (SIL OFL 1.1)
 tools/build.py        tokens -> css + pocketjs, bundle to dist/, contrast checks
-dist/                 what projects use: g8row.css, g8row.min.css, g8row.js, icons.svg, icons.js, fonts/, tokens.json
+dist/                 what projects use: g8row.css, g8row.min.css, g8row.tokens(.dark).css, g8row.js, icons.svg, icons.js, fonts/, tokens.json
 pocketjs/g8row.ts     the same tokens for PocketJS (hex constants + class literals)
 docs/index.html       the living reference: every token and part, live, with copyable markup
 templates/            site.html (project / personal page), app.html (tool shell), deck.html (fixed panel)
@@ -31,9 +31,9 @@ A project can get it three ways. `dist/` is committed, so all three need no buil
 
 ```sh
 # 1. from the CDN (pin a tag)
-https://cdn.jsdelivr.net/gh/g8row/design@v1.0.0/dist/g8row.min.css
-https://cdn.jsdelivr.net/gh/g8row/design@v1.0.0/dist/g8row.js
-https://cdn.jsdelivr.net/gh/g8row/design@v1.0.0/dist/icons.js
+https://cdn.jsdelivr.net/gh/g8row/design@v1.1.0/dist/g8row.min.css
+https://cdn.jsdelivr.net/gh/g8row/design@v1.1.0/dist/g8row.js
+https://cdn.jsdelivr.net/gh/g8row/design@v1.1.0/dist/icons.js
 
 # 2. as a submodule, then link g8row/dist/g8row.min.css
 git submodule add https://github.com/g8row/design g8row
@@ -55,6 +55,14 @@ With a local copy:
   <div class="g-page"> … </div>
 </body>
 ```
+
+**Tokens only.** A site with its own CSS can take just the foundations: `dist/g8row.tokens.css` (fonts + every
+token, both themes, all accents; 2.5 KB gzip) or `dist/g8row.tokens.dark.css` (fonts + dark theme + dark accent
+tones; 1.7 KB gzip). Map your own variables onto them (`--bg: var(--g-bg)`) and the site follows the system.
+Font URLs are relative (`fonts/…`), so put the file next to a `fonts/` folder holding `dist/fonts/`.
+
+**Cyrillic.** Geist and Geist Mono ship Latin and Cyrillic subsets with `unicode-range`, so the Cyrillic files are
+only downloaded by pages that contain Cyrillic text.
 
 The one-line inline script restores a visitor's saved theme before first paint. Leave it out if the page never
 changes theme.
@@ -98,7 +106,7 @@ Edit `tokens/tokens.json`, run the build. Everything is a custom property with t
 | accent | `accent` `on-accent` `accent-dim` `accent-tint` `accent-line` `accent-glow` `accent-hover` | set by `data-accent` |
 | status | `ok` `warn` `bad` (+ `on-` `-dim` `-tint` `-line`), `rec` | emerald, amber, rose in both themes |
 | palette | `c-blue` … `c-zinc` | every accent toned for the theme, for charts and tags |
-| ascii / decor | `deco` `deco-2` `dot` `ascii-dim` `ascii-mid` `ascii-hi` `sheen` `spot` | decoration only, exempt from contrast |
+| ascii / decor | `deco` `deco-2` `dot` `ascii-dim` `ascii-mid` `ascii-hi` `sheen` `spot` | decoration only, exempt from the floor; light tones are tuned to match dark's contrast (e.g. deco-2 1.7:1, ascii-mid 3.8:1) |
 | elevation | `lift` `drop` `inset-hi` | cards, sheets / dragging, app cards |
 | type | `sans` `mono`, `fs-2xs` … `fs-display`, `lh-*`, `tr-*`, `fw-*` | 11 sizes; display, 3xl, 2xl and 4xl are fluid |
 | space | `sp-px` `sp-0-5` `sp-1` … `sp-24`, `sp-pad` `sp-section` `sp-gutter` | 4px scale, tailwind names (`sp-1-5` = 6px) |
@@ -210,9 +218,9 @@ rather than as disabled text.
 
 | | target | now |
 |---|---|---|
-| css (min + gzip) | < 20 KB | 14.8 KB |
+| css (min + gzip) | < 20 KB | 14.9 KB (tokens only: 2.5 KB, dark only: 1.7 KB) |
 | js (optional, gzip) | < 8 KB | 5.0 KB |
-| fonts | 2 families | 58 KB (3 woff2 files) |
+| fonts | 2 families | 58 KB latin + 28 KB cyrillic, loaded per page as needed |
 | required javascript | 0 | 0 |
 
 ## Versioning

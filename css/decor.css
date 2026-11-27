@@ -64,7 +64,7 @@
 .g-glyph svg .dash{stroke-dasharray:3 5}
 .g-glyph svg rect{fill:var(--g-bg);stroke:var(--g-deco-2)}
 .g-glyph pre{position:absolute;inset:0;margin:0;font:var(--fs,10px)/1 var(--g-mono);color:var(--g-deco-2);white-space:pre;user-select:none}
-.g-glyph .lbl{position:absolute;font:11px/1 var(--g-mono);color:var(--g-line-2);white-space:nowrap;transform:translateX(-50%)}
+.g-glyph .lbl{position:absolute;font:11px/1 var(--g-mono);color:var(--g-deco-2);white-space:nowrap;transform:translateX(-50%)}
 .g-deco>.g-glyph{position:absolute;top:50%;transform:translateY(-50%)}
 .g-deco>.g-glyph.-r{right:4%}.g-deco>.g-glyph.-l{left:4%}.g-deco>.g-glyph.-c{left:50%;transform:translate(-50%,-50%)}
 @media (max-width:860px){.g-deco>.g-glyph{transform:translateY(-50%) scale(.75)}.g-deco>.g-glyph.-r{right:-18%;transform-origin:right center}.g-deco>.g-glyph.-l{left:-18%;transform-origin:left center}}
