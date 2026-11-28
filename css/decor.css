@@ -67,7 +67,7 @@
 .g-glyph .lbl{position:absolute;font:11px/1 var(--g-mono);color:var(--g-deco-2);white-space:nowrap;transform:translateX(-50%)}
 .g-deco>.g-glyph{position:absolute;top:50%;transform:translateY(-50%)}
 .g-deco>.g-glyph.-r{right:4%}.g-deco>.g-glyph.-l{left:4%}.g-deco>.g-glyph.-c{left:50%;transform:translate(-50%,-50%)}
-@media (max-width:860px){.g-deco>.g-glyph{transform:translateY(-50%) scale(.75)}.g-deco>.g-glyph.-r{right:-18%;transform-origin:right center}.g-deco>.g-glyph.-l{left:-18%;transform-origin:left center}}
+@media (max-width:860px){.g-deco>.g-glyph{transform:translateY(-50%) scale(.72);opacity:.75}.g-deco>.g-glyph.-r{right:-22%;transform-origin:right center}.g-deco>.g-glyph.-l{left:-22%;transform-origin:left center}.g-head .g-deco>.g-glyph.-l{left:auto;right:-22%;transform-origin:right center}}
 
 /* ---- wavy progress (m3 expressive, from centuryplay) ---- */
 .g-wave{

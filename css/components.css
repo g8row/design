@@ -95,7 +95,7 @@
 .g-nav.-sticky{position:sticky;top:0;z-index:var(--g-z-sticky)}
 @media (max-width:560px){
   .g-nav{grid-template-columns:repeat(var(--n,5),auto);overflow-x:auto;scrollbar-width:none}
-  .g-nav>:is(a,button){padding:14px 10px;letter-spacing:.02em;font-size:11px;overflow:visible}
+  .g-nav>:is(a,button){display:flex;align-items:center;min-height:var(--g-target);padding:12px 10px;letter-spacing:.02em;font-size:11px;overflow:visible}
   .g-nav>:first-child{padding-left:16px}
 }
 
@@ -197,7 +197,11 @@
 .g-spec.-plain>*{border:0;padding:1px 0;font:inherit}
 .g-spec.-plain>dd{color:var(--g-fg)}
 
-.g-table-wrap{overflow-x:auto;border:1px solid var(--g-line);background:var(--g-bg)}
+.g-table-wrap{overflow-x:auto;border:1px solid var(--g-line);
+  background:linear-gradient(to right,var(--g-bg) 30%,transparent) left center/40px 100% no-repeat local,
+             linear-gradient(to left,var(--g-bg) 30%,transparent) right center/40px 100% no-repeat local,
+             linear-gradient(to right,color-mix(in srgb,var(--g-fg) 10%,transparent),transparent) left center/16px 100% no-repeat scroll,
+             linear-gradient(to left,color-mix(in srgb,var(--g-fg) 10%,transparent),transparent) right center/16px 100% no-repeat scroll,var(--g-bg)}
 .g-table{border-collapse:collapse;width:100%;font-size:var(--g-fs-sm)}
 .g-table th,.g-table td{text-align:left;padding:14px 18px;border-bottom:1px solid var(--g-line);vertical-align:top}
 .g-table tr:last-child td{border-bottom:0}
@@ -206,6 +210,14 @@
 .g-table td.-num,.g-table th.-num{text-align:right;font-variant-numeric:tabular-nums}
 .g-table tbody tr{transition:background var(--g-dur-fast)}
 .g-table tbody tr:hover{background:var(--g-container)}
+@media (max-width:640px){
+  .g-table.-stack,.g-table.-stack tbody{display:block;width:100%}
+  .g-table.-stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .g-table.-stack tr{display:grid;gap:8px;padding:16px;border-bottom:1px solid var(--g-line)}
+  .g-table.-stack tr:last-child{border-bottom:0}
+  .g-table.-stack td{display:block;padding:0;border:0}
+  .g-table.-stack td:first-child{font-weight:var(--g-fw-medium);color:var(--g-hi)}
+}
 
 .g-timeline{list-style:none;margin:0;padding:0;border-top:1px solid var(--g-line)}
 .g-timeline>li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px 28px;padding:26px 0;border-bottom:1px solid var(--g-line)}
